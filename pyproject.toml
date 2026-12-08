@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpcmap"
+version = "1.0.0"
+description = "Dump the RPC endpoint mapper of every host anonymously and name what it finds — Print Spooler, EFSR, DFSNM, Task Scheduler, DRSUAPI, ICertPassage and 40 more — with TCP ports, pipes, host roles and the coercion / remote-execution surface."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "msrpc", "dcerpc", "endpoint-mapper", "rpcdump", "windows"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/RPCMap"
+Issues = "https://github.com/BegdeBekir/RPCMap/issues"
+
+[project.scripts]
+rpcmap = "rpcmap.cli:main"
+
+[tool.setuptools]
+packages = ["rpcmap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
