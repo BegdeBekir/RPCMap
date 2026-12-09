@@ -238,3 +238,56 @@ def merge(eps: list[Endpoint]) -> list[Endpoint]:
             if b not in m.bindings:
                 m.bindings.append(b)
     return list(by.values())
+
+
+# --- unauthenticated ncacn_ip_tcp client (for interfaces reached through the endpoint mapper) -------------------------
+
+def bind_ack_result(pdu: bytes) -> tuple[bool, str]:
+    """(accepted, reason) from a bind_ack (12) / bind_nak (13) PDU."""
+    if len(pdu) < 24:
+        return False, "short PDU"
+    if pdu[2] == 13:
+        return False, "bind_nak (reason %d)" % struct.unpack_from("<H", pdu, 16)[0]
+    if pdu[2] != 12:
+        return False, "PDU type %d" % pdu[2]
+    sec_len = struct.unpack_from("<H", pdu, 24)[0]
+    p = 26 + sec_len
+    p += (-p) % 4
+    if p + 8 > len(pdu):
+        return False, "short bind_ack"
+    result, reason = struct.unpack_from("<HH", pdu, p + 4)
+    return (result == 0), ("accepted" if result == 0 else "provider rejection (reason %d)" % reason)
+
+
+class TCPRPC:
+    """One interface bound on a TCP endpoint, no authentication (auth level NONE)."""
+
+    def __init__(self, host: str, port: int, iface: str, major: int, minor: int = 0, timeout: float = 5.0):
+        self.s = socket.create_connection((host, port), timeout=timeout)
+        self.s.settimeout(timeout)
+        self.call_id = 1
+        self.s.sendall(bind_pdu(iface, major, minor, self.call_id))
+        self.ok, self.why = bind_ack_result(_recv_pdu(self.s))
+
+    def call(self, opnum: int, stub: bytes) -> bytes:
+        self.call_id += 1
+        return _call(self.s, request_pdu(opnum, stub, self.call_id))
+
+    def close(self) -> None:
+        try:
+            self.s.close()
+        except OSError:
+            pass
+
+
+def tcp_ports(host: str, iface: str, timeout: float = 5.0, port: int = 135, eps: list | None = None) -> list[int]:
+    """TCP ports the endpoint mapper lists for one interface uuid (empty when it is not registered on TCP)."""
+    eps = dump(host, port, timeout) if eps is None else eps
+    out = []
+    for e in eps:
+        if e.uuid.lower() != iface.lower():
+            continue
+        for b in e.bindings:
+            if b.startswith("tcp/") and b[4:].isdigit() and int(b[4:]) not in out:
+                out.append(int(b[4:]))
+    return out
