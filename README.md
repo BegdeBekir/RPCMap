@@ -4,6 +4,10 @@
 
 **Dump the RPC endpoint mapper of every host anonymously and name what it finds — Print Spooler, EFSR, DFSNM, Task Scheduler, DRSUAPI, ICertPassage and 40 more — with TCP ports, pipes, host roles and the coercion / remote-execution surface.**
 
+![RPCMap — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Port 135 answers anonymous `ept_lookup` requests on almost every Windows host, and the answer is a precise list of
 what that host runs: whether it is a domain controller (DRSUAPI, BackupKey), a certificate authority
 (ICertPassage), a DNS or Exchange server, whether the Print Spooler and its PrintNightmare interface are up, and

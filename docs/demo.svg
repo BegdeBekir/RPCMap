@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1225" height="456" viewBox="0 0 1225 456" role="img" aria-label="rpcmap — network lab (Samba AD + services)">
+<rect width="1225" height="456" rx="10" fill="#0d1117"/>
+<rect width="1225" height="30" rx="10" fill="#161b22"/><rect y="20" width="1225" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="612" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">rpcmap — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">rpcmap --from scan.json</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST        PROTOCOL  INTERFACE                        V    TCP                       PIPES                                                         H…</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">----------  --------  -------------------------------  ---  ------------------------  ------------------------------------------------------------  -…</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.10  EPM       Endpoint mapper                  3.0  135                       \pipe\epmapper                                                5…</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">10.77.0.10  MGMT      RPC remote management            1.0  49153, 49152, 49154, 135  \pipe\dnsserver, \pipe\browser, \pipe\unixinfo, \pipe\prote…  5…</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">10.77.0.10  MS-BKRP   BackupKey (DPAPI)                1.0  49153                     \pipe\protected_storage                                        …</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">10.77.0.10  MS-DNSP   DNS Server management            5.0  49153                     \pipe\dnsserver                                                …</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">10.77.0.10  MS-DRSR   Directory Replication (DRSUAPI)  4.0  49153                     \pipe\protected_storage, \pipe\lsass                           …</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">10.77.0.10  MS-DSSP   Directory Services Setup         0.0  49153                     \pipe\lsass, \pipe\lsarpc                                      …</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">10.77.0.10  MS-EVEN6  EventLog                         1.0  49153                                                                                    …</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">10.77.0.10  MS-LSAT   LSA (lsarpc)                     0.0  49153                     \pipe\lsass, \pipe\lsarpc                                      …</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">10.77.0.10  MS-NRPC   Netlogon                         1.0  49152                     \pipe\netlogon                                                 …</tspan></text>
+<text x="20" y="287"><tspan fill="#c9d1d9">10.77.0.10  MS-SAMR   Security Account Manager         1.0  49154                     \pipe\samr                                                     …</tspan></text>
+<text x="20" y="305"><tspan fill="#c9d1d9">10.77.0.10  MS-WKST   Workstation service              1.0  49154                     \pipe\wkssvc                                                   …</tspan></text>
+<text x="20" y="323"><tspan fill="#c9d1d9">10.77.0.10            browser                          0.0  49153                     \pipe\browser                                                  …</tspan></text>
+<text x="20" y="341"><tspan fill="#c9d1d9">10.77.0.10            unixinfo                         0.0  49153                     \pipe\unixinfo                                                 …</tspan></text>
+<text x="20" y="377"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="395"><tspan fill="#484f58">--------  --------------  -----------------------------------------------</tspan></text>
+<text x="20" y="413"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.10:135  RPC over HTTP endpoint mapper exposed</tspan></text>
+<text x="20" y="431"><tspan fill="#8b949e" font-weight="bold">INFO</tspan><tspan fill="#c9d1d9">      10.77.0.10:135  Endpoint mapper lists 13 interfaces anonymously</tspan></text>
+</g>
+</svg>
